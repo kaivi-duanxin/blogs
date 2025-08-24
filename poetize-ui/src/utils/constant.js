@@ -21,12 +21,6 @@ export default {
   //前后端定义的密钥，AES使用16位
   cryptojs_key: "sarasarasarasara",
 
-  friendWebName: "POETIZE",
-  friendUrl: location.protocol + "//" + location.hostname + (location.port ? ':' + location.port : ''),
-  friendAvatar: "https://s1.ax1x.com/2022/11/10/z9E7X4.jpg",
-  friendIntroduction: "这是一个 Vue2 Vue3 与 SpringBoot 结合的产物～",
-  friendCover: "https://s1.ax1x.com/2022/11/10/z9VlHs.png",
-
   before_color_list: ["black", "rgb(131, 123, 199)", "#ee7752", "#e73c7e", "#23a6d5", "#23d5ab"],
 
   tree_hole_color: ["rgb(180, 224, 255)", "rgb(180, 203, 255)", "rgb(246, 223, 255)", "rgb(255, 214, 198)", "rgb(255, 205, 143)", "rgb(238, 255, 143)", "rgb(220, 255, 165)", "rgb(164, 234, 192)", "rgb(202, 241, 233)", "rgb(230, 230, 250)"],

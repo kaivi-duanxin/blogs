@@ -195,7 +195,6 @@
     },
     created() {
       this.getRecommendArticles();
-      this.getAdmire();
     },
     methods: {
       selectSort(sort) {
