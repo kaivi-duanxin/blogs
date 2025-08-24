@@ -27,7 +27,7 @@ public class CustomEnvironmentPostProcessor implements EnvironmentPostProcessor 
 
     private static final String DATABASE = "poetize";
 
-    private static final String sqlPath = "file:/home/poetry.sql";
+    private static final String sqlPath = "file:/home/poetize/poetry.sql";
 
     @Override
     public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
