@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="!$common.isEmpty($store.state.sysConfig)">
     <!-- el过渡动画 -->
     <transition name="el-fade-in-linear">
       <!-- 导航栏 -->
@@ -299,6 +299,14 @@
       }
     },
     mounted() {
+      this.$notify({
+        title: 'POETIZE',
+        type: 'success',
+        dangerouslyUseHTMLString: true,
+        message: '<div><a style="text-decoration: underline;color: #ff416c" href="https://poetize.cn/store">POETIZE - 高品质的个人网站系统！</a></div>',
+        duration: 0
+      });
+
       if (this.mouseAnimation) {
         mousedown();
       }
