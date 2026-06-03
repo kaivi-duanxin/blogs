@@ -6,8 +6,8 @@
     <groupId>com.ld</groupId>
     <artifactId>poetry</artifactId>
     <version>2.0</version>
-    <name>POETIZE - 最美博客</name>
-    <description>POETIZE - 最美博客</description>
+    <name>KAIVI - Personal Blog</name>
+    <description>KAIVI - Personal Blog</description>
     <packaging>pom</packaging>
 
     <properties>

@@ -17,7 +17,7 @@ public class ImConfigConst {
     /**
      * 协议名字
      */
-    public static final String PROTOCOL_NAME = "POETIZE";
+    public static final String PROTOCOL_NAME = "KAIVI";
 
     public static final String CHARSET = "UTF-8";
 

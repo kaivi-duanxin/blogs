@@ -3,18 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "set NODE_OPTIONS=--openssl-legacy-provider & vue-cli-service serve",
-    "build": "set NODE_OPTIONS=--openssl-legacy-provider & vue-cli-service build",
+    "serve": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build",
+    "vercel-build": "npm run build",
+    "dev:api": "node scripts/dev-api.js",
+    "db:init": "node scripts/init-db.js",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
+    "@vercel/blob": "^2.0.0",
     "axios": "^0.21.1",
     "core-js": "^3.6.5",
     "crypto-js": "^4.1.1",
     "element-ui": "^2.4.5",
+    "formidable": "^3.5.1",
+    "jsonwebtoken": "^9.0.2",
     "markdown-it": "^12.2.0",
     "markdown-it-multimd-table": "^4.2.3",
     "mavon-editor": "^2.9.1",
+    "pg": "^8.13.1",
     "qs": "^6.10.3",
     "vue": "^2.6.11",
     "vue-baberrage": "^3.2.4",
@@ -41,5 +48,8 @@
     "eslint-plugin-vue": "^6.2.2",
     "vue-cli-plugin-element": "^1.0.1",
     "vue-template-compiler": "^2.6.11"
+  },
+  "engines": {
+    "node": "20.x"
   }
 }

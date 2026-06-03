@@ -89,10 +89,9 @@ public class MailUtil {
                 "                </div>\n" +
                 "            </div>\n" +
                 "            %s\n" +
-                "            <a style=\"width: 150px;height: 38px;background: #ef859d38;border-radius: 32px;display: flex;align-items: center;justify-content: center;text-decoration: none;margin: 40px auto 0\"\n" +
-                "               href=\"https://poetize.cn\" target=\"_blank\">\n" +
-                "                <span style=\"color: #DB214B\">有朋自远方来</span>\n" +
-                "            </a>\n" +
+                "            <div style=\"width: 150px;height: 38px;background: #ef859d38;border-radius: 32px;display: flex;align-items: center;justify-content: center;margin: 40px auto 0\">\n" +
+                "                <span style=\"color: #DB214B\">欢迎常来看看</span>\n" +
+                "            </div>\n" +
                 "        </div>\n" +
                 "        <div style=\"margin-top: 20px;font-size: 12px;color: #00000045\">\n" +
                 "            此邮件由 %s 自动发出，直接回复无效（一天最多发送 " + CommonConst.COMMENT_IM_MAIL_COUNT + " 条通知邮件和 " + CommonConst.CODE_MAIL_COUNT + " 条验证码邮件），退订请联系站长。\n" +

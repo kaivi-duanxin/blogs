@@ -80,13 +80,6 @@
               </div>
             </li>
 
-            <!-- 聊天室 -->
-            <li @click="goIm()" v-if="$store.state.sysConfig['bar.menu.show'].includes('联系我')">
-              <div class="my-menu">
-                💬 <span>联系我</span>
-              </div>
-            </li>
-
             <!-- 后台 -->
             <li @click="goAdmin()" v-if="$store.state.sysConfig['bar.menu.show'].includes('后台')">
               <div class="my-menu">
@@ -241,13 +234,6 @@
             </div>
           </li>
 
-          <!-- 聊天室 -->
-          <li @click="goIm()" v-if="$store.state.sysConfig['bar.menu.show'].includes('联系我')">
-            <div>
-              💬 <span>联系我</span>
-            </div>
-          </li>
-
           <!-- 后台 -->
           <li @click="goAdmin()" v-if="$store.state.sysConfig['bar.menu.show'].includes('后台')">
             <div>
@@ -300,10 +286,10 @@
     },
     mounted() {
       this.$notify({
-        title: 'POETIZE',
+        title: 'KAIVI',
         type: 'success',
         dangerouslyUseHTMLString: true,
-        message: '<div><a style="text-decoration: underline;color: #ff416c" href="https://poetize.cn/store">POETIZE - 高品质的个人网站系统！</a></div>',
+        message: '<div style="color: #ff416c">KAIVI 默认站点信息已初始化，可继续按需自定义。</div>',
         duration: 0
       });
 
@@ -393,18 +379,6 @@
       smallMenuLogout() {
         this.logout();
         this.toolbarDrawer = false;
-      },
-
-      goIm() {
-        if (this.$common.isEmpty(this.$store.state.currentUser)) {
-          this.$message({
-            message: "请先登录！",
-            type: "error"
-          });
-        } else {
-          let userToken = this.$common.encrypt(localStorage.getItem("userToken"));
-          window.open(this.$constant.imBaseURL + "?userToken=" + userToken + "&defaultStoreType=" + localStorage.getItem("defaultStoreType"));
-        }
       },
 
       goAdmin() {

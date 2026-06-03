@@ -1,14 +1,8 @@
+const runtimeOrigin = location.protocol + "//" + location.hostname + (location.port ? ':' + location.port : '');
+
 export default {
-  // 测试环境
-  baseURL: "http://localhost:8081",
-  imBaseURL: "http://localhost:81/im",
-  webURL: "http://localhost",
-
-  // 生产环境
-  // webURL: location.protocol + "//" + location.hostname + (location.port ? ':' + location.port : ''),
-  // baseURL: location.protocol + "//" + location.hostname + (location.port ? ':' + location.port : '') + "/api",
-  // imBaseURL: location.protocol + "//" + location.hostname + (location.port ? ':' + location.port : '') + "/im",
-
+  baseURL: process.env.VUE_APP_API_BASE || runtimeOrigin + "/api",
+  webURL: process.env.VUE_APP_WEB_URL || runtimeOrigin,
   host: location.hostname + (location.port ? ':' + location.port : ''),
 
   live2d_path: "https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/",

@@ -129,7 +129,7 @@ export default {
         return;
       }
 
-      this.$confirm('编辑后需要重启POETIZE服务，确认编辑？', '提示', {
+      this.$confirm('编辑后需要重启 KAIVI 服务，确认编辑？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'success',

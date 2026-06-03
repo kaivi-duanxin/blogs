@@ -1,286 +1,354 @@
-## 🌸 POETIZE - 诗意栖居的数字花园
+# KAIVI Blogs
+
+> 一个基于 `Vue 2 + Node.js Serverless API + PostgreSQL` 改造的个人博客与后台管理项目。  
+> 当前仓库以 `poetize-ui` 为默认可部署入口，目标平台为 `Vercel`，数据库为 `PostgreSQL`。
+
+![首页预览](poetize_picture/首页1.jpg)
+
+## 项目简介
 
-> POETIZE：作诗，有诗意地描写。"三年沉淀，一生所爱" —— 一个程序员的全栈浪漫。
+这个仓库基于原始开源博客项目进行二次开发，当前默认方向已经调整为：
+
+- 使用 `Node.js` 替代原本默认依赖的 `Java + WebSocket` 运行方案
+- 使用 `PostgreSQL` 替代原本的 `MySQL` 默认部署方向
+- 去掉默认聊天室方案，聚焦博客前台与后台管理
+- 默认以 `Vercel` 为部署目标，前后端同域走 `/api`
+- 默认品牌信息改为 `KAIVI`
 
-![首页1](poetize_picture/首页1.jpg)
+当前仓库保留了历史目录，方便参考与继续迁移，但**真正建议部署的主项目是 `poetize-ui`**。
 
-## 💞 Star
+## 当前状态
 
-虽然我知道，大部分人都是来了直接下载源码，然后潇洒的离开。
+### 默认推荐形态
 
-虽然我知道现实就是如此的残酷，但我还是要以我萤虫之力对各位到来的同仁发出一声诚挚的嘶吼：`Star`，`Star`，`Star`。
+- 前台博客：可浏览文章、分类、随笔、旅拍、留言、表白墙/微言墙、友链等内容
+- 后台管理：可管理网站配置、文章、分类标签、资源、用户、留言等内容
+- API 服务：通过 `Vercel Functions` / 本地 Node API 提供
+- 数据库：使用 `PostgreSQL`
 
-相信各位同仁看到下面的项目介绍一定会心动的，心想`怎么没有早点遇到这么漂亮的博客项目`。
+### 已完成的关键改造
 
-在搭建这个美丽的网站同时，何不`Star`，为这个项目点赞呢！
+- 前端接口改为同源 `/api`
+- 新增 `Node.js` API 目录，适配 Vercel Functions
+- 新增 `PostgreSQL` 建表与初始化脚本
+- 新增本地调试脚本与演示模式
+- 默认移除聊天室入口
+- 默认隐藏原作者外部地址，替换为 `KAIVI` 品牌
 
-## 🛠️ 技术栈
+### 当前仍保留但不作为默认部署目标的目录
 
-| 模块   | 技术栈            | 组件                                  |
-|------|----------------|-------------------------------------|
-| 后端   | SpringBoot 2.7 | Nginx + MySQL + Mybatis-Plus + T-io |
-| 博客   | Vue2           | Element UI                          |
-| 聊天室  | Vue3           | Element-Plus UI + Naive UI          |
-| 移动适配 | CSS            | 完美自适应                               |
+- `poetize-server`：历史 Java 后端代码，当前保留作参考
+- `poetize-im-ui`：历史聊天室前端，当前保留作参考
 
-网站分两个模块：
+## 功能特性
 
-- 博客系统：具有文章，表白墙，图片墙，收藏夹，音乐播放，视频播放，留言，友链，后台管理等功能。
-- 聊天室系统：具有朋友圈，好友，群等功能。
+### 前台
 
-本网站采用前后端分离进行实现，两个前端项目通过Nginx代理，后端使用Java，数据存储使用Mysql。
+- 首页信息卡片与公告
+- 文章列表、文章详情、分类与标签
+- 恋爱页 / 家
+- 随笔与动态内容
+- 旅拍与资源展示
+- 留言页
+- 友链、收藏、百宝箱
+- 评论、点赞、浏览统计
+- 明暗主题与前端动效
 
-部署网站需要安装Nginx、Java、MySQL，然后打包前后端项目并部署。
+### 后台
 
-文件服务可以使用七牛云，也可以使用服务器。默认使用服务器。
+- 网站基础信息管理
+- 分类、标签、文章管理
+- 用户管理
+- 留言与评论管理
+- 树洞 / 微言墙管理
+- 资源管理
+- 访问统计信息查看
 
-Vue3（IM 聊天室系统）是非必须的。如果部署，则需要依赖博客，然后从博客的“联系我”进入，因为登录模块在博客。
+## 技术栈
 
-## 🌟 资源地址
+| 模块 | 技术 |
+|------|------|
+| 前端 | Vue 2、Vue Router、Vuex、Element UI |
+| API | Node.js、Vercel Functions、Formidable、JWT |
+| 数据库 | PostgreSQL、`pg` |
+| 上传存储 | 本地存储（本地开发） / Vercel Blob（生产推荐） / 七牛兼容旧逻辑 |
+| 构建 | Vue CLI 4 |
+| 部署 | Vercel |
 
-- 项目地址：https://gitee.com/littledokey/poetize
-- 专栏文章：[POETIZE开源版 - 专栏文章](https://poetize.cn/label/41)
-- 部署文档：[POETIZE开源版 - 部署文档](https://poetize.cn/article/124)
-- 七牛云登录/注册地址（文件服务/CDN）：https://s.qiniu.com/Mz6Z32
+## 仓库结构
 
-## 🚀 本地启动
+```text
+poetize/
+├── README.md
+├── poetize_picture/              # README 与项目截图资源
+├── poetize-ui/                   # 当前默认部署主项目
+│   ├── api/                      # Node.js / Vercel Functions API
+│   ├── public/                   # 静态资源
+│   ├── scripts/                  # 本地开发与数据库初始化脚本
+│   ├── src/                      # Vue2 前端源码
+│   ├── .env.example              # 环境变量示例
+│   ├── package.json
+│   ├── vercel.json
+│   └── vue.config.js
+├── poetize-server/               # 历史 Java 后端，保留参考
+│   ├── poetry-web/
+│   └── sql/
+│       ├── poetry.sql            # 历史 SQL
+│       └── poetry-pgsql.sql      # 当前 PostgreSQL 初始化脚本
+└── poetize-im-ui/                # 历史聊天室前端，保留参考
+```
 
-Vue2：
+## 运行模式说明
 
-1. npm install
-2. npm run serve
+### 1. 演示模式
 
-Vue3：
+适合本地快速预览，不依赖真实数据库。
 
-1. npm install
-2. npm run serve
+特点：
 
-SpringBoot：
+- 使用内置示例数据
+- 可直接查看前台页面
+- 可使用演示账号进入后台
+- 适合 UI 确认与前端联调
 
-1. 导入SQL文件到数据库（poetry.sql）
-2. 配置数据库连接（application.yml里面的datasource信息）
-3. 启动（PoetryApplication）
-4. 登录**网站后台（http://localhost/admin） - 配置管理**可以配置网站信息。请注意部分配置信息修改后需要重启Java，比如邮箱号和邮箱授权码。
-5. 本地启动项目后，文件无法访问，因为没有通过Nginx代理，浏览器无法直接访问文件。服务器部署后，文件通过Nginx即可访问。
+### 2. PostgreSQL 模式
 
-## 📜 项目历程
+适合真实开发与生产部署。
 
-**2012年6月16日** 萌芽初现 → **2022年8月21日** 首个正式版本发布 → **2024年4月15日** 暂停开源版维护 → **2025年7月1日** 缓慢维护
+特点：
 
-这是一个关于技术、艺术与生活的真实故事：
+- 所有内容从 PostgreSQL 读取
+- 后台增删改查落库
+- 更接近最终上线形态
 
-- 👨‍💻 **2021-2022**：每天16小时的代码修行
-- 💞 **2023**：开源
-- 👶 **2024**：失业，新生命降临，项目休眠
-- 🦋 **2025**：缓慢维护
+## 环境要求
 
-大家好，我是Sara。
+- Node.js `20.x`
+- npm `9+`
+- PostgreSQL `14+`（推荐）
+- Vercel 账号（如果准备上线）
 
-从2021年6月16日开始搭建项目，到2022年8月21日第一个版本发布。期间曾因为换工作而暂停几个月，也因老头环而鸽了几个月。
+## 本地开发
 
-项目经历了大大小小的更新，每次更新都是在美观度上的精雕细琢，也修复了很多问题，添加了很多功能。
+### 安装依赖
 
-项目提供开源版供大家参考学习，只需要在Gitee拉取项目，按照Readme启动说明就能直接启动，但需要一定的编程能力。
+```bash
+cd poetize-ui
+npm install
+```
 
-项目2024年5月1日开启付费版，在开源版基础上继续更新。
+### 方案 A：本地演示模式
 
-感谢对POETIZE的支持。
+适合先看效果。
 
-## 💯 付费版
+在 `poetize-ui/.env.local` 中参考下面的配置：
 
-[付费版官网：https://poetize.cn](https://poetize.cn)
+```env
+DATABASE_URL=postgresql://postgres:password@127.0.0.1:5432/postgres
+JWT_SECRET=kaivi-local-dev-secret
+LOCAL_API_HOST=127.0.0.1
+LOCAL_API_PORT=8081
+DEMO_MODE=true
+```
 
-[购买请移步：https://poetize.cn/store](https://poetize.cn/store)
+启动本地 API：
 
-[付费版测试网站：http://zuimei.live](http://zuimei.live)，用户名Abby，密码：aaa（请勿搞破坏）。
+```bash
+npm run dev:api
+```
 
-文档导航：[POETIZE - 文档导航与网站美化](https://poetize.cn/article/100)
+新开一个终端启动前端：
 
-部署专栏：[POETIZE - 部署专栏](https://poetize.cn/label/30)
+```bash
+npm run serve -- --port 8080
+```
 
-使用指南专栏：[POETIZE - 使用指南专栏](https://poetize.cn/label/31)
+访问：
 
-### 💎 付费版特色
+- 前端页面：`http://localhost:8080`
+- 本地 API：`http://127.0.0.1:8081`
 
-在开源版的基础上持续更新与优化，极致美学设计，实用与美观并存，丰富且强大的文章系统，致力于成为最美博客与最美内容平台。
+### 方案 B：连接真实 PostgreSQL
 
-**增强功能**：
+#### 1）配置环境变量
 
-1. 多维度门户系统：
-    - 经典博客首页
-    - 文章首页
-    - 专栏首页
-    - 极简个人主页
+参考 `poetize-ui/.env.example`：
 
-2. 支付模块：
-    - 支付宝/微信/易支付/码支付对接
-    - 商品系统
-    - 会员体系
+```env
+DATABASE_URL=postgresql://postgres:password@db.example.supabase.co:5432/postgres?sslmode=require
+JWT_SECRET=replace-with-a-long-random-string
+BLOB_READ_WRITE_TOKEN=
+DEMO_MODE=false
+```
 
-3. 智能增强：
-    - AI文章生成
-    - AI文章摘要生成
+#### 2）初始化数据库
 
-4. 全方位登录方案：
-    - 国内主流社交平台登录
-    - 微信公众号验证码登录
-    - 手机邮箱验证码登录
+先导入 PostgreSQL 脚本：
 
-5. 存储解决方案：
-    - 支持7大云存储厂商
-    - 自建存储方案
-    - 混合存储模式
+```bash
+cd poetize-ui
+npm run db:init
+```
 
-#### 多首页
+对应脚本位置：
 
-##### 经典超美博客首页
+- `poetize-server/sql/poetry-pgsql.sql`
 
-![首页1](poetize_picture/首页1.jpg)
+#### 3）启动服务
 
-##### 文章首页
+```bash
+npm run dev:api
+npm run serve -- --port 8080
+```
 
-![首页2](poetize_picture/首页2.jpg)
+## 默认账号
 
-##### 专栏首页
+### 本地演示模式
 
-![首页3](poetize_picture/首页3.jpg)
+- 账号：`kaivi`
+- 密码：`aaa`
 
-##### 极简起始页
+### PostgreSQL 初始化后的默认管理员
 
-![首页4](poetize_picture/首页4.jpg)
+导入 `poetry-pgsql.sql` 后，默认初始化账号同样为：
 
-#### 专栏文章
+- 账号：`kaivi`
+- 密码：`aaa`
 
-![专栏](poetize_picture/专栏.jpg)
+> 建议上线前立即修改默认密码。
 
-## 🏆 开源版
+## Vercel 部署说明
 
-### 博客
+### 推荐部署方式
 
-#### 文章速览、文章分类
+部署时将 **Root Directory** 指向：
 
-![首页文章速览](poetize_picture/首页文章速览.png)
+```text
+poetize-ui
+```
 
-![分类页面](poetize_picture/分类页面.png)
+### 必需环境变量
 
-#### 文章详情页：文章、视频功能与留言
+至少需要：
 
-![文章详情页](poetize_picture/文章详情页.png)
+```env
+DATABASE_URL=postgresql://...
+JWT_SECRET=your-random-secret
+```
 
-![文章视频功能](poetize_picture/文章视频功能.png)
+### 上传功能说明
 
-![文章留言区域](poetize_picture/文章留言区域.png)
+如果你准备在 `Vercel` 上启用资源上传，请额外配置：
 
-#### 恋爱笔记与旅拍
+```env
+BLOB_READ_WRITE_TOKEN=...
+```
 
-![恋爱笔记页面](poetize_picture/恋爱笔记页面.png)
+当前实现逻辑：
 
-![旅拍页面](poetize_picture/旅拍页面.png)
+- 本地开发：文件可落到本地 `public/uploads`
+- Vercel 生产：推荐走 `Vercel Blob`
+- 如果 Vercel 环境未配置 `BLOB_READ_WRITE_TOKEN`，上传接口会报错
 
-#### 百宝箱、弹幕墙与友人帐
+### Vercel 上线前建议检查
 
-![百宝箱](poetize_picture/百宝箱.png)
+- 已完成 PostgreSQL 建表初始化
+- 已配置 `DATABASE_URL`
+- 已配置 `JWT_SECRET`
+- 如果需要上传，已配置 `BLOB_READ_WRITE_TOKEN`
+- 已将默认管理员密码改掉
+- 已确认不开放的功能入口是否需要继续隐藏
 
-![弹幕墙](poetize_picture/弹幕墙.png)
+## API 与数据库说明
 
-![友人帐](poetize_picture/友人帐.png)
+### API 入口
 
-#### 聊天室与朋友圈
+默认通过同源路径访问：
 
-![聊天室](poetize_picture/聊天室.png)
+```text
+/api
+```
 
-![朋友圈](poetize_picture/朋友圈.png)
+例如：
 
-### 后台管理系统
+- `/api/webInfo/getWebInfo`
+- `/api/article/listArticle`
+- `/api/user/login`
 
-#### 访问统计、基础设置与文件管理
+### 数据库脚本
 
-![后台管理访问统计](poetize_picture/后台管理访问统计.png)
+- 当前推荐使用：`poetize-server/sql/poetry-pgsql.sql`
+- 历史参考脚本：`poetize-server/sql/poetry.sql`
 
-![后台管理网站基础设置](poetize_picture/后台管理网站基础设置.png)
+## 已知限制
 
-![后台管理文件资源管理](poetize_picture/后台管理文件资源管理.png)
+当前仓库已经可用于本地开发与基础上线，但你在生产前需要关注下面这些点：
 
-#### 文章管理与新增文章
+1. **聊天室已移除默认方案**
+   - 仓库仍保留历史代码，但当前默认部署不启用聊天室
 
-![后台管理文章管理](poetize_picture/后台管理文章管理.png)
+2. **上传功能在 Vercel 上依赖对象存储**
+   - 如果没有 `BLOB_READ_WRITE_TOKEN`，生产环境上传不可用
 
-![后台管理新增文章](poetize_picture/后台管理新增文章.png)
+3. **验证码逻辑当前偏开发形态**
+   - 邮箱 / 手机验证码当前以记录与调试输出为主
+   - 如果要开放正式注册/找回密码，建议补全实际短信或邮件服务
 
-## 结语
+4. **历史 Java 后端未同步到当前新架构**
+   - `poetize-server` 目录保留参考价值，但不是当前默认部署路径
 
-> 开源版会永远保持其纯粹性
-> 付费版将探索更多可能
-> 无论您选择哪种方式支持，都是这个项目继续前行的动力
+## 常用命令
 
-## 开源版更新进度
+```bash
+# 安装依赖
+npm install
 
-### 2023年1月1日更新
+# 启动本地 API
+npm run dev:api
 
-- 新增：音乐盒功能
-- 新增：表白墙功能
-- 优化：文件管理
-- 优化：登录支持多端登录
-- 优化：登录权限过期时间重置
-- 优化：前端美化
-- 优化：留言分类与资源整合
+# 初始化 PostgreSQL
+npm run db:init
 
-### 2023年4月1日更新
+# 启动前端
+npm run serve -- --port 8080
 
-- 新增：百宝箱（收藏夹）
-- 优化：首页
-- 优化：前端美化
-- 优化：资源整合
+# 构建生产包
+npm run build
+```
 
-### 2023年7月20日更新
+## 截图预览
 
-- 新增：旅拍模块
-- 新增：看板娘
-- 优化：聊天室脚本过滤
-- 优化：每个IP和账号限制每天接口保存次数
-- 优化：Bug修复
+### 首页
 
-### 2023年8月20日更新
+![首页预览](poetize_picture/首页文章速览.png)
 
-- 新增：访客统计（博客首页展示总访问量，后台管理系统首页展示IP/地区/用户维度的访问统计）
-- 新增：搜索（标题与内容匹配。标题匹配放在上面，内容匹配放在下面。匹配多个标题或者多个内容时间倒叙排列）
-- 新增：音乐按照列表顺序播放，列表中最后一首歌播放完后停止
-- 新增：聊天室搜索功能（搜索框下的内容筛选）
-- 新增：后台管理系统【欢迎光临】
-- 优化：前端美化
-- 优化：个别Bug修复
+### 分类页
 
-### 2023年9月1日更新
+![分类页](poetize_picture/分类页面.png)
 
-- 优化：所有保存接口、邮件发送接口、文件上传接口都限制次数，防止恶意调用
-- 优化：修复vuex中用户信息丢失错乱的Bug
-- 优化：文件上传模块改造，每次上传之前获取上传密钥，每个密钥只能上传一个文件
-- 优化：个别Bug修复
+### 文章详情
 
-### 2023年10月1日更新
+![文章详情](poetize_picture/文章详情页.png)
 
-- 新增：文章加密
-- 新增：文章订阅
-- 新增：文件上传模块改造，支持多平台（目前对接本地）
-- 优化：友人帐及其他模块样式调整
+### 后台管理
 
-### 2024年1月10日更新
+![后台管理](poetize_picture/后台管理文章管理.png)
 
-- 新增：首页分类预览
-- 新增：文章视频
-- 新增：文章目录
-- 新增：留言与朋友圈图片放大
-- 新增：上传进度条与原始文件名记录
-- 优化：百宝箱及其他模块样式调整
+## 迁移说明
 
-### 2024年4月1日更新
+本仓库当前更像是一个“从原始项目向现代轻量部署方案迁移中的版本”。  
+如果你准备继续维护，建议优先围绕下面这条主线推进：
 
-- 部署优化，提取配置文件到MySQL，无需编译打包环节
-- 前端编译压缩，提升访问速度
-- 部分样式美化
+1. 以 `poetize-ui` 为唯一主项目
+2. 继续完善 `api/` 下的 Node.js 服务
+3. 完全切换到 PostgreSQL
+4. 将上传统一到 Vercel Blob 或你自己的对象存储
+5. 视需要逐步清理历史 Java / IM 目录
 
-### 2024年4月10日更新
+## License
 
-- 部署优化
-- 后端增加系统配置模块
-- 部分样式美化
+许可证请以仓库根目录 `LICENSE` 文件为准。
+
+---
+
+如果这个项目对你有帮助，欢迎基于自己的业务继续二开，也欢迎你按自己的品牌、内容结构和部署习惯做进一步改造。

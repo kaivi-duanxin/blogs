@@ -35,7 +35,7 @@
         sayShow: false,
         sayContent: [
           {
-            "talk": ["Hi, there👋", "这是一个 Vue2 Vue3 与 SpringBoot 结合的产物~"],
+            "talk": ["Hi, there👋", "这是一个 Vue2 + Node.js + PostgreSQL 的博客站点模板~"],
             "reply": ["然后呢？ 😃", "少废话！ 🙄"]
           }, {
             "talk": ["😘",
@@ -45,7 +45,7 @@
           }, {
             "talk": ["拥有自己的独立网站难道不酷吗🚀",
               "那就摸鱼吧👋",
-              "摸鱼大军请在聊天室集合🥝"],
+              "欢迎把这里继续打造成你自己的数字花园🥝"],
             "reply": []
           }
         ],

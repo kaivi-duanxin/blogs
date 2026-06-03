@@ -4,7 +4,13 @@ module.exports = {
   devServer: {
     port: 80,
     https: false,
-    open: false
+    open: false,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8081',
+        changeOrigin: true
+      }
+    }
   },
   lintOnSave: false,
   productionSourceMap: false,

@@ -15,9 +15,6 @@
           <el-option key="7" label="随机封面" value="randomCover"></el-option>
           <el-option key="8" label="画笔图片" value="graffiti"></el-option>
           <el-option key="9" label="评论图片" value="commentPicture"></el-option>
-          <el-option key="11" label="聊天群头像" value="im/groupAvatar"></el-option>
-          <el-option key="12" label="群聊天图片" value="im/groupMessage"></el-option>
-          <el-option key="13" label="朋友聊天图片" value="im/friendMessage"></el-option>
           <el-option key="14" label="音乐声音" value="funnyUrl"></el-option>
           <el-option key="15" label="音乐封面" value="funnyCover"></el-option>
           <el-option key="16" label="Love.Cover" value="love/bgCover"></el-option>

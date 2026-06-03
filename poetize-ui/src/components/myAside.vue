@@ -20,7 +20,7 @@
           </div>
         </div>
         <a class="collection-btn" @click="showTip()">
-          <i class="el-icon-star-off" style="margin-right: 2px"></i>朋友圈
+          <i class="el-icon-star-off" style="margin-right: 2px"></i>微言墙
         </a>
       </div>
 
